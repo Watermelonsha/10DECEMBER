@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Finder</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background: #f7f7f9; color: #222; }
+    h1 { margin-bottom: 4px; }
+    p.sub { color: #666; margin-top: 0; }
+    input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; padding: 14px 16px; margin: 10px 0; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    li strong { display: block; }
+    li span { color: #666; font-size: 14px; }
+    .empty { color: #999; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Workshop Finder</h1>
+  <p class="sub">Career Week hard skills workshops</p>
+  <input id="search" type="text" placeholder="Search workshops by name..." autofocus>
+  <ul id="list"></ul>
+
+  <script>
+    const workshops = [
+      { name: "Figma", info: "UI design and prototyping" },
+      { name: "React", info: "Fast frontend for an MVP" },
+      { name: "Git", info: "Team workflow with GitHub" },
+      { name: "Postman", info: "Working with REST APIs" }
+    ];
+
+    const list = document.getElementById("list");
+    const search = document.getElementById("search");
+
+    function render(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const found = workshops.filter(w => w.name.toLowerCase().includes(q));
+      list.innerHTML = found.length
+        ? found.map(w => `<li><strong>${w.name}</strong><span>${w.info}</span></li>`).join("")
+        : '<li class="empty">No workshops found</li>';
+    }
+
+    search.addEventListener("input", e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
